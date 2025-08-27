@@ -1,0 +1,997 @@
+openapi: 3.0.0
+info:
+  title: ThuVienSo API
+  version: 1.0.0
+servers:
+  - url: https://api-thuvien.viendong.edu.vn/api
+    description: Production server
+  - url: https://thuvien.phongmayviendong.id.vn/api
+    description: OAI server
+  - url: http://127.0.0.1:8000/api
+    description: Local server
+components:
+  securitySchemes:
+    bearerAuth: # arbitrary name for the security scheme
+      type: http
+      scheme: bearer
+      bearerFormat: JWT # optional, arbitrary value for documentation purposes
+
+# 2) Apply the security globally to all operations
+security:
+  - bearerAuth: [] # use the same name as above
+tags:
+  - name: auth
+  - name: dashboard
+  - name: book
+  - name: category
+  - name: loan
+  - name: member
+  - name: user
+  - name: location
+  - name: item
+  - name: publisher
+  - name: author
+paths:
+  # /auth/register:
+  #   post:
+  #     tags:
+  #       - auth
+  #     summary: register
+  #     description: >-
+  #       This is a POST request, submitting data to an API via the request body.
+  #       This request submits JSON data, and the data is reflected in the
+  #       response.
+
+
+  #       A successful POST request typically returns a `200 OK` or `201 Created`
+  #       response code.
+  #     requestBody:
+  #       content:
+  #         application/json:
+  #           schema:
+  #             type: object
+  #             example:
+  #               Username: administrator
+  #               Password: "123456"
+  #               Realname: Nguyễn Mạnh Dũng
+  #     responses:
+  #       "200":
+  #         description: Successful response
+  #         content:
+  #           application/json: {}
+  /auth/login:
+    post:
+      tags:
+        - auth
+      summary: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Username: "your_username"
+                Password: "your_passsword"
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /auth/refresh:
+    post:
+      tags:
+        - auth
+      summary: refresh
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                RefreshToken: >-
+                  eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxNCIsImRhdGEiOiIxNzI3ODAyODU3MTEzOTA5MTM0NCIsImV4cCI6MTcyODQwNzY1NywidHlwZSI6InJlZnJlc2gifQ.1DDmtQEyBgDYUgGzIn_-JLxPgNQcCNCi6-hOKBB5dAE
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /auth/logout:
+    post:
+      tags:
+        - auth
+      summary: logout
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                RefreshToken: >-
+                  eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMiIsImRhdGEiOiIxNzI3NTMwNjIxMzA1NTQxODg3IiwiZXhwIjoxNzI4MTM1NDIxLCJ0eXBlIjoicmVmcmVzaCJ9.cs1YYplwHPDXPCIdVc367JcGJqLfPAVWsN9eYr1rbcw
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /auth/user-profile:
+    get:
+      tags:
+        - auth
+      summary: profile
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            type: string
+          example: application/json
+        - name: Content-Type
+          in: header
+          schema:
+            type: string
+          example: application/json
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /dashboard/fast-stats:
+    get:
+      tags:
+        - dashboard
+      summary: fast-stats
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /dashboard/newly-added-book:
+    get:
+      tags:
+        - dashboard
+      summary: newly-added-book
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /dashboard/new-loaners:
+    get:
+      tags:
+        - dashboard
+      summary: new-loaners
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /dashboard/overdue-members:
+    get:
+      tags:
+        - dashboard
+      summary: overdue-member
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/:
+    get:
+      tags:
+        - book
+      summary: index
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: string
+          example: 1
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/getBiblio:
+    get:
+      tags:
+        - book
+      summary: get book item
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: string
+          example: 1
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/getBiblioById:
+    get:
+      tags:
+        - book
+      summary: getBiblioBy
+      parameters:
+        - name: BookId
+          in: query
+          schema:
+            type: integer
+          example: "1085"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/getByBarcode:
+    get:
+      tags:
+        - book
+      summary: getItemByBarcode
+      parameters:
+        - name: Barcode
+          in: query
+          schema:
+            type: string
+          example: GTLK00046OAD
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/getByKeyword:
+    get:
+      tags:
+        - book
+      summary: getByKeyword
+      parameters:
+        - name: Keyword
+          in: query
+          schema:
+            type: string
+          example: atlas
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/store-items:
+    post:
+      tags:
+        - book
+      summary: store-items
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Items:
+                  - Barcode:
+                      - "000655"
+                    LocationId: CVD
+                    BookId: 1107
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/store-multiple:
+    post:
+      tags:
+        - book
+      summary: store-multiple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Items:
+                  - Data:
+                      Barcodes:
+                        - "000123"
+                        - "000234"
+                        - "000345"
+                        - "000456"
+                        - "000567"
+                      Locations:
+                        - "S1.1"
+                        - "S1.2"
+                        - "S1.3"
+                        - "S2.45"
+                        - "S3.17"
+                    ISBN: "0-123-456-789"
+                    BookName: "Lập trình Flutter nâng cao"
+                    AuthorName: "Hà Phương"
+                    PublisherName: "NXB THỜI ĐẠI"
+                    PublishYear: 2023
+                    Thumbnail: null
+                    CategoryId: 1
+                    Notes: null
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/store-biblio:
+    post:
+      tags:
+        - book
+      summary: store-book
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                ISBN:
+                  type: string
+                  example: ABC-199-420-558
+                BookName:
+                  type: string
+                  example: Tôi là Bill Gate
+                AuthorName:
+                  type: string
+                  example: Thuý Liễu
+                PublisherName:
+                  type: string
+                  example: Kim Đồng
+                PublishYear:
+                  type: integer
+                  example: "2024"
+                Thumbnail:
+                  type: string
+                  format: binary
+                CategoryId:
+                  type: integer
+                  example: "33"
+                Notes:
+                  type: string
+                  example: Sách hay lắm!
+                Files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+          encoding:
+            Files:
+              contentType:
+                - application/pdf
+                - application/epub+zip
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/update-biblio:
+    post:
+      tags:
+        - book
+      summary: update-biblio
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                BookId:
+                  type: integer
+                  example: "1127"
+                ISBN:
+                  type: string
+                  example: ABC-199-420-557
+                BookName:
+                  type: string
+                  example: Tôi là trùm thế giới ngầm
+                AuthorName:
+                  type: string
+                  example: Thomas Joy
+                PublisherName:
+                  type: string
+                  example: Kim Đồng
+                PublishYear:
+                  type: integer
+                  example: "2024"
+                Thumbnail:
+                  type: string
+                  format: binary
+                CategoryId:
+                  type: integer
+                  example: "33"
+                Notes:
+                  type: string
+                  example: Sách hay lắm!
+      parameters:
+        - name: _method
+          in: query
+          schema:
+            type: string
+          example: PUT
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/update-item:
+    put:
+      tags:
+        - book
+      summary: update-item
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                OldBarcode: "123457"
+                NewBarcode: "123458"
+                BiblioId: 1125
+                Notes: ""
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/lock-biblio:
+    put:
+      tags:
+        - book
+      summary: lock-biblio
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                BookId: 1120
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/unlock-biblio:
+    put:
+      tags:
+        - book
+      summary: unlock-biblio
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Barcode: YYY-000-001
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/lock-item:
+    put:
+      tags:
+        - book
+      summary: lock-item
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Barcode: YYY-000-001
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/unlock-item:
+    put:
+      tags:
+        - book
+      summary: unlock-item
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Barcode: YYY-000-001
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /book/missing:
+    put:
+      tags:
+        - book
+      summary: missing
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Barcode: AAA-000-001
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /category/:
+    get:
+      tags:
+        - category
+      summary: index
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /category/getById:
+    get:
+      tags:
+        - category
+      summary: getById
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /category/store:
+    post:
+      tags:
+        - category
+      summary: store
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                CategoryName: Hoá Học
+                CategoryCode: HH
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /loan/:
+    get:
+      tags:
+        - loan
+      summary: index
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /loan/getById:
+    get:
+      tags:
+        - loan
+      summary: getById
+      parameters:
+        - name: Barcode
+          in: query
+          schema:
+            type: string
+          example: XYZ-000-0001
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /loan/store:
+    post:
+      tags:
+        - loan
+      summary: store
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Barcodes:
+                  - 123c
+                MemberId: "200609019"
+                DueDate: null
+                Notes: null
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /loan/return:
+    put:
+      tags:
+        - loan
+      summary: return
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Barcodes:
+                  - YYY-000-001
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /loan/update:
+    put:
+      tags:
+        - loan
+      summary: update due date
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                LoanId: 27
+                NewDueDate: "2024-11-01"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /member/:
+    get:
+      tags:
+        - member
+      summary: index
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /member/types:
+    get:
+      tags:
+        - member
+      summary: types
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /member/getById:
+    get:
+      tags:
+        - member
+      summary: getById
+      parameters:
+        - name: MemberId
+          in: query
+          schema:
+            type: integer
+          example: "075203018735"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /member/getByKeyword:
+    get:
+      tags:
+        - user
+      summary: getByKeyword
+      parameters:
+        - name: Keyword
+          in: query
+          schema:
+            type: integer
+          example: "2006090136"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /member/store:
+    post:
+      tags:
+        - user
+      summary: store
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                MemberId: "200609018"
+                MemberName: Nguyễn Đạt
+                Gender: 1
+                BirthDate: "1990-01-15"
+                MemberAddress: 123 Elm Street, Springfield
+                MemberEmail: dat@gmail.com
+                MemberPhone: "0987654323"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /member/lock:
+    put:
+      tags:
+        - member
+      summary: lock
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                MemberId: "077085009635"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /member/unlock:
+    put:
+      tags:
+        - member
+      summary: unlock
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                MemberId: "077085009635"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /member/update:
+    put:
+      tags:
+        - member
+      summary: update
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                OldMemberId: "2306041080"
+                NewMemberId: "2306041080"
+                MemberName: Lê Thị Phương Thuỳ Dung
+                Class: 15QTC
+                Gender: 1
+                BirthDate: "2001-09-12"
+                MemberAddress: TP.HCM
+                MemberTypeId: 1
+                MemberPhone: "0399162314"
+                MemberEmail: thuyphuong@gmail.com
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /user:
+    get:
+      tags:
+        - user
+      summary: index
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /location/:
+    get:
+      tags:
+        - location
+      summary: index
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /location/getById:
+    get:
+      tags:
+        - location
+      summary: getById
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /location/store:
+    post:
+      tags:
+        - location
+      summary: store
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                LocationName: S1.1.27
+                CategoryId: 6
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /location/lock:
+    put:
+      tags:
+        - location
+      summary: lock
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                LocationId: 1
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /location/unlock:
+    put:
+      tags:
+        - location
+      summary: unlock
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                LocationId: 1
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /location/update:
+    put:
+      tags:
+        - location
+      summary: update
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                LocationId: 1
+                LocationName: S1.44
+                CategoryId: 1
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /publisher/store:
+    post:
+      tags:
+        - publisher
+      summary: store
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Name: Nhã Nam
+                Address: 123 Main Street, New York, NY 10001, USA
+                Website: https://www.globalpublishing.com
+                Phone: +1-212-555-1234
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /publisher/:
+    get:
+      tags:
+        - publisher
+      summary: index
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /publisher/getById:
+    get:
+      tags:
+        - publisher
+      summary: getById
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /author/:
+    get:
+      tags:
+        - author
+      summary: index
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /author/getById:
+    get:
+      tags:
+        - author
+      summary: getById
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}
+  /store:
+    post:
+      tags:
+        - author
+      summary: store
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              example:
+                Name: Agatha Christie 3
+                Bio: >-
+                  John Doe is an acclaimed author known for his works in modern
+                  literature. He has written numerous bestsellers and received
+                  multiple awards.
+                Nationality: Japan
+                Birthdate: "1890-09-15"
+                Deathdate: null
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json: {}

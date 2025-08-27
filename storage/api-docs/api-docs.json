@@ -1,0 +1,102 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "L5 OpenApi",
+        "description": "L5 Swagger OpenApi description",
+        "contact": {
+            "email": "darius@matulionis.lt"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0.0",
+        "x-logo": {
+            "url": "https://via.placeholder.com/190x90.png?text=L5-Swagger"
+        }
+    },
+    "paths": {
+        "/dashboard/fast-stats": {
+            "get": {
+                "tags": [
+                    "Statistics"
+                ],
+                "summary": "Get quick statistics of the library",
+                "description": "This endpoint returns a summary of the total number of books, available books, books on loan, total members, and total loaners in the library.",
+                "operationId": "6699c56e6225ec6fdf4eb1259f2e93fa",
+                "responses": {
+                    "200": {
+                        "description": "Successful response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "TotalBook": {
+                                            "description": "Total number of books in the library",
+                                            "type": "integer"
+                                        },
+                                        "TotalBookAvailable": {
+                                            "description": "Total number of available books",
+                                            "type": "integer"
+                                        },
+                                        "TotalBookOnLoan": {
+                                            "description": "Total number of books currently on loan",
+                                            "type": "integer"
+                                        },
+                                        "TotalMember": {
+                                            "description": "Total number of members registered in the library",
+                                            "type": "integer"
+                                        },
+                                        "TotalLoaner": {
+                                            "description": "Total number of unique members currently having books on loan",
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Resource not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "description": "Error message",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "description": "Error message",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Statistics",
+            "description": "Statistics"
+        }
+    ]
+}
